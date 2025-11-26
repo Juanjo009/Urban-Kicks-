@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urban Kicks | Sneaker Store</title>
+    <style>
+        /* --- ESTILOS GENERALES (CSS) --- */
+        :root {
+            --primary: #ff4500; /* Naranja urbano */
+            --dark: #1a1a1a;
+            --light: #f4f4f4;
+            --grey: #888;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+        }
+
+        /* --- NAVBAR --- */
+        header {
+            background-color: var(--dark);
+            color: white;
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .logo span { color: var(--primary); }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 0.9rem;
+        }
+
+        nav a:hover { color: var(--primary); }
+
+        .cart-icon {
+            background: var(--primary);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        /* --- HERO SECTION (INICIO) --- */
+        .hero {
+            height: 85vh;
+            background: linear-gradient(rgba(140,50,0,0.6), rgba(0,70,0,0.6)), url('https://imgnike-a.akamaihd.net/1024x1024/02585251A11.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 { font-size: 4rem; margin-bottom: 1rem; }
+        .hero p { font-size: 1.5rem; margin-bottom: 2rem; }
+        
+        .btn {
+            padding: 15px 30px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-weight: bold;
+            transition: transform 0.2s;
+            text-decoration: none;
+        }
+
+        .btn:hover { transform: scale(1.05); }
+
+        /* --- CATEGORIAS Y CATALOGO --- */
+        .section-title {
+            text-align: center;
+            margin: 4rem 0 2rem;
+            font-size: 2.5rem;
+            text-transform: uppercase;
+        }
+
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            border: 2px solid var(--dark);
+            background: transparent;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--dark);
+            color: white;
+        }
+
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 0 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover { transform: translateY(-10px); }
+
+        .product-img {
+            height: 250px;
+            width: 100%;
+            object-fit: cover;
+            background-color: #eee;
+        }
+
+        .product-info { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between;}
+        .brand { color: var(--grey); font-size: 0.9rem; text-transform: uppercase; }
+        .model { font-size: 1.2rem; font-weight: bold; margin: 5px 0; }
+        .price { font-size: 1.3rem; color: var(--primary); font-weight: bold; }
+        
+        .add-btn {
+            margin-top: 15px;
+            width: 100%;
+            padding: 10px;
+            background: var(--dark);
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .add-btn:hover { background: var(--primary); }
+
+/* --- MISION/VISION (SOBRE NOSOTROS) --- */
+        .mvv-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .mvv-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border-top: 5px solid var(--primary);
+        }
+        .mvv-card h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+
+        /* --- FORMULARIO DE CONTACTO --- */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--grey);
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        .form-group textarea {
+            resize: vertical;
+        }
+        .submit-btn {
+            background: var(--dark);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .submit-btn:hover {
+            background: var(--primary);
+        }
+
+        /* --- MAPAS / SUCURSALES --- */
+        .locations-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 0 5% 4rem;
+        }
+
+        .location-card {
+            background: white;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .location-card h3 { margin-bottom: 10px; }
+        
+        iframe {
+            width: 100%;
+            height: 250px;
+            border: 0;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        /* --- MODAL CARRITO (Simple) --- */
+        #cart-modal {
+            display: none;
+            position: fixed;
+            top: 70px;
+            right: 20px;
+            background: white;
+            width: 300px;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.3);
+            padding: 20px;
+            z-index: 1001;
+            border-radius: 8px;
+        }
+        .cart-item { display: flex; justify-content: space-between; margin-bottom: 10px; border-bottom: 1px solid #eee; padding-bottom: 5px;}
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            nav ul { display: none; } /* Menu simple para movil oculto por ahora */
+            .logo { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Urban <span>Kicks</span></div>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+<li><a href="#sobre-nosotros">Nosotros</a></li>                 <li><a href="#sucursales">Sucursales</a></li>
+                <li><a href="#contacto">Contacto</a></li>                 <li><a href="#"                 <li><a href="#catalogo">Tenis</a></li>
+                <li><a href="#catalogo" onclick="filterProducts('hombre')">Hombres</a></li>
+                <li><a href="#catalogo" onclick="filterProducts('mujer')">Mujeres</a></li>
+                <li><a href="#catalogo" onclick="filterProducts('niño')">Niños</a></li>
+                <li><a href="#sucursales">Sucursales</a></li>
+                <li><a href="#" id="cart-btn" class="cart-icon">Mi Carrito (<span id="cart-count">0</span>)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div id="cart-modal">
+        <h3>Tu Carrito</h3>
+        <div id="cart-items" style="margin: 15px 0; max-height: 200px; overflow-y: auto;">
+            <p style="color: #888;">El carrito está vacío.</p>
+        </div>
+        <div style="display: flex; justify-content: space-between; font-weight: bold; margin-top: 10px;">
+            <span>Total:</span>
+            <span id="cart-total">$0.00 MXN</span>
+        </div>
+        <button class="btn" style="width: 100%; margin-top: 15px; font-size: 1rem;" onclick="alert('¡Gracias por tu compra en Urban Kicks Online!')">Pagar Ahora</button>
+    </div>
+
+    <section id="inicio" class="hero">
+        <h1>Estilo que deja huella</h1>
+        <p>Las mejores marcas: Nike, Adidas y On Running</p>
+        <a href="#catalogo" class="btn">Ver Catálogo Online</a>
+    </section>
+    
+   <section id="sobre-nosotros">
+        <h2 class="section-title">Sobre Nosotros</h2>
+        <div class="mvv-container">
+            <div class="mvv-card">
+                <h3>Misión 🎯</h3>
+                <p>Ofrecer la colección más exclusiva y actual de sneakers, conectando a nuestros clientes con la cultura urbana y el diseño de vanguardia.</p>
+            </div>
+            <div class="mvv-card">
+                <h3>Visión ✨</h3>
+                <p>Ser la tienda de sneakers líder en Latinoamérica, reconocida por la calidad, el servicio al cliente excepcional y la curación única de nuestro catálogo.</p>
+            </div>
+            <div class="mvv-card">
+                <h3>Objetivo 📈</h3>
+                <p>Expandir nuestra presencia física y online en los próximos 3 años, manteniendo una calificación de satisfacción del cliente superior al 95%.</p>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="catalogo">
+        <h2 class="section-title">Nuestro Catálogo</h2>
+        
+        <div class="filter-buttons">
+            <button class="filter-btn active" onclick="filterProducts('todos')">Todos</button>
+            <button class="filter-btn" onclick="filterProducts('nike')">Nike</button>
+            <button class="filter-btn" onclick="filterProducts('adidas')">Adidas</button>
+            <button class="filter-btn" onclick="filterProducts('on')">On Running</button>
+        </div>
+
+        <div class="catalog-grid" id="product-container">
+            </div>
+    </section>
+
+    <section id="sucursales">
+        <h2 class="section-title">Nuestras Sucursales</h2>
+        <div class="locations-container">
+            <div class="location-card">
+                <h3>San Luis Potosí</h3>
+                <p>Centro Histórico, SLP</p>
+                <br>
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d118965.03876422526!2d-101.06258785592978!3d22.145422137233944!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x842a98c5e1c8ec21%3A0x6c20a992359b037!2sSan%20Luis%20Potos%C3%AD%2C%20S.L.P.!5e0!3m2!1ses!2smx!4v1698700000000!5m2!1ses!2smx" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+
+            <div class="location-card">
+                <h3>Guadalajara</h3>
+                <p>Plaza Andares, Zapopan</p>
+                <br>
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d239040.8388568447!2d-103.48008342499999!3d20.6739383!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8428b18cb52fd39b%3A0xd63d9302bf8588!2sGuadalajara%2C%20Jal.!5e0!3m2!1ses!2smx!4v1698700000000!5m2!1ses!2smx" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+
+            <div class="location-card">
+                <h3>Monterrey</h3>
+                <p>San Pedro Garza García</p>
+                <br>
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d115063.16333678192!2d-100.42720863296544!3d25.67120676645821!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x866295849de593c5%3A0x13ee055d86b3b63!2sMonterrey%2C%20N.L.!5e0!3m2!1ses!2smx!4v1698700000000!5m2!1ses!2smx" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto">
+        <h2 class="section-title">Contáctanos</h2>
+        <div class="contact-form">
+            <form onsubmit="handleContact(event)">
+                <div class="form-group">
+                    <label for="name">Nombre Completo</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Correo Electrónico</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Teléfono (opcional)</label>
+                    <input type="tel" id="phone" name="phone">
+                </div>
+                <div class="form-group">
+                    <label for="message">Mensaje / Consulta</label>
+                    <textarea id="message" name="message" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Enviar Mensaje</button>
+            </form>
+        </div>
+    </section>
+
+
+    <footer>
+        <p>&copy; 2023 Urban Kicks. Todos los derechos reservados.</p>
+        <p>Envíos a todo México.</p>
+    </footer>
+
+    <script>
+        // 1. DATOS DE LOS PRODUCTOS (DONDE DEBES AGREGAR TODO EL CATÁLOGO)
+        const products = [
+
+            { id: 1, brand: 'Nike', category: 'hombre', model: 'Air Max 90', price: 2899.00, img: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80' },
+            { id: 2, brand: 'Nike', category: 'mujer', model: 'Dunk Low Rose', price: 2500.00, img: 'https://www.innvictus.com/medias/IN-DD1503-118-1.jpg?context=bWFzdGVyfGltYWdlc3wxMDMwMTJ8aW1hZ2UvanBlZ3xpbWFnZXMvaGU2L2g4Ni8xMTcxNTk1NTUyMzYxNC5qcGd8N2E5MTM0MTk5Zjg4YjM0MzQxNzRkMTgwODQ5Y2YxZjEwOGRkYTk5ODFiM2ZiYzI4ZDQ2NWJmMzdhMzM4NDlkNA' },
+            { id: 3, brand: 'On', category: 'hombre', model: 'Cloudmonster', price: 3000.00, img: 'https://www.asphaltgold.com/cdn/shop/files/6e81f70fc58e4cfc0d5428269ecfd2afd965a1a9_61.98434_On_Cloudmonster_All_White_os_2_60c4e427-6281-4189-a26f-5ae1e883ee73.jpg?v=1732518745' },
+            { id: 4, brand: 'Nike', category: 'niño', model: 'Revolution 6', price: 1299.00, img: 'https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80' },
+            { id: 5, brand: 'Adidas', category: 'hombre', model: 'Forum Low', price: 2399.00, img: 'https://tse1.mm.bing.net/th/id/OIP.lAR_Gn9-3xPezr05rWhoogHaIz?w=1798&h=2136&rs=1&pid=ImgDetMain&o=7&rm=3' },
+            { id: 6, brand: 'On', category: 'mujer', model: 'Cloudtec', price: 2200.00, img: 'https://www.elpalaciodehierro.com/on/demandware.static/-/Sites-palacio-master-catalog/default/dwa5bf3493/images/43346899/HUESO/large/43346900_x1.jpg' },
+
+	    { id: 7, brand: 'Adidas', category: 'niño', model: 'Campus 00', price: 2200.00, img: 'https://tse4.mm.bing.net/th/id/OIP.-XZ8QLLL0Jj3I7-mbLnS4QHaHa?rs=1&pid=ImgDetMain&o=7&rm=3' },
+	    
+		// Puedes seguir agregando más productos aquí...
+        ];
+
+        // 2. VARIABLES DE ESTADO Y REFERENCIAS
+        let cart = []; // Array para almacenar los productos en el carrito
+        const productContainer = document.getElementById('product-container');
+        const cartModal = document.getElementById('cart-modal');
+        const cartCountEl = document.getElementById('cart-count');
+        const cartItemsEl = document.getElementById('cart-items');
+        const cartTotalEl = document.getElementById('cart-total');
+        const cartBtn = document.getElementById('cart-btn');
+
+
+        // 3. FUNCIÓN PARA DIBUJAR LOS PRODUCTOS (AQUÍ SE CREA LA IMAGEN)
+        function renderProducts(filter) {
+            // Filtra los productos según el criterio (marca o categoría)
+            const filteredProducts = products.filter(product => 
+                filter === 'todos' || 
+                product.brand.toLowerCase() === filter.toLowerCase() || 
+                product.category.toLowerCase() === filter.toLowerCase()
+            );
+
+            productContainer.innerHTML = ''; // Limpiar catálogo anterior
+            
+            filteredProducts.forEach(product => {
+                // Construye el HTML de la tarjeta de producto
+                const cardHTML = `
+                    <div class="product-card" data-brand="${product.brand.toLowerCase()}">
+                        <img src="${product.img}" alt="${product.model}" class="product-img">
+                        <div class="product-info">
+                            <div>
+                                <span class="brand">${product.brand}</span>
+                                <p class="model">${product.model}</p>
+                                <p class="price">$${product.price.toFixed(2)} MXN</p>
+                            </div>
+                            <button class="add-btn" onclick="addToCart(${product.id})">Añadir al Carrito</button>
+                        </div>
+                    </div>
+                `;
+                productContainer.innerHTML += cardHTML;
+            });
+        }
+
+        // 4. FUNCIÓN QUE GESTIONA EL FILTRADO Y ACTUALIZA BOTONES
+        function filterProducts(filter) {
+            // Llama a la función que dibuja el catálogo
+            renderProducts(filter);
+
+            // Actualiza el estado visual de los botones de marca
+            document.querySelectorAll('.filter-buttons .filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Si el filtro coincide con un botón de marca, lo activa
+            const activeBtn = document.querySelector(`.filter-buttons .filter-btn[onclick*="'${filter}'"]`);
+            if (activeBtn) {
+                activeBtn.classList.add('active');
+            }
+        }
+
+        // 5. LÓGICA DEL CARRITO
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            if (product) {
+                const existingItem = cart.find(item => item.id === id);
+
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.push({ ...product, quantity: 1 });
+                }
+                
+                updateCartCount();
+                updateCartModal();
+                alert(`¡${product.model} añadido al carrito!`);
+            }
+        }
+
+        function updateCartCount() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCountEl.textContent = totalItems;
+        }
+
+        function updateCartModal() {
+            cartItemsEl.innerHTML = '';
+            let total = 0;
+
+            if (cart.length === 0) {
+                cartItemsEl.innerHTML = '<p style="color: #888;">El carrito está vacío.</p>';
+            } else {
+                cart.forEach(item => {
+                    const itemTotal = item.price * item.quantity;
+                    total += itemTotal;
+                    const itemHTML = `
+                        <div class="cart-item">
+                            <span>${item.model} (x${item.quantity})</span>
+                            <span>$${itemTotal.toFixed(2)} MXN</span>
+                        </div>
+                    `;
+                    cartItemsEl.innerHTML += itemHTML;
+                });
+            }
+            cartTotalEl.textContent = `$${total.toFixed(2)} MXN`;
+        }
+        
+        // 6. EVENT LISTENERS Y CARGA INICIAL
+
+        // Mostrar/Ocultar Modal del Carrito
+        cartBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const isVisible = cartModal.style.display === 'block';
+            cartModal.style.display = isVisible ? 'none' : 'block';
+            if (!isVisible) {
+                 updateCartModal(); // Asegura que el modal esté actualizado al abrir
+            }
+        });
+
+        // Cargar catálogo al inicio (muy importante para ver los tenis)
+        window.onload = () => {
+            renderProducts('todos');
+            updateCartCount();
+        };
+
+    </script>
